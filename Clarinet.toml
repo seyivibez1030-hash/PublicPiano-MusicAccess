@@ -1,22 +1,38 @@
 [project]
-name = "PublicPiano-MusicAccess"
-description = ""
+name = 'PublicPiano-MusicAccess'
+description = ''
 authors = []
 telemetry = true
-cache_dir = "./.cache"
+cache_dir = '.\.cache'
+requirements = []
+[contracts.arts-culture-rewards]
+path = 'contracts/arts-culture-rewards.clar'
+clarity_version = 3
+epoch = 'latest'
 
-# [contracts.counter]
-# path = "contracts/counter.clar"
-# epoch = "latest"
+[contracts.instrument-maintenance-monitor]
+path = 'contracts/instrument-maintenance-monitor.clar'
+clarity_version = 3
+epoch = '3.2'
 
+[contracts.performance-event-coordinator]
+path = 'contracts/performance-event-coordinator.clar'
+clarity_version = 3
+epoch = '3.2'
+
+[contracts.piano-location-registry]
+path = 'contracts/piano-location-registry.clar'
+clarity_version = 3
+epoch = '3.2'
 [repl.analysis]
-passes = ["check_checker"]
-check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
+passes = ['check_checker']
 
-# Check-checker settings:
-# trusted_sender: if true, inputs are trusted after tx_sender has been checked.
-# trusted_caller: if true, inputs are trusted after contract-caller has been checked.
-# callee_filter: if true, untrusted data may be passed into a private function without a
-# warning, if it gets checked inside. This check will also propagate up to the
-# caller.
-# More informations: https://www.hiro.so/blog/new-safety-checks-in-clarinet
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
+
+[repl.remote_data]
+enabled = false
+api_url = 'https://api.hiro.so'
